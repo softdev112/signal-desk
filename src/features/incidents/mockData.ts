@@ -1,0 +1,178 @@
+import type { Incident } from './types';
+
+function hoursAgo(hours: number) {
+  return new Date(Date.now() - hours * 60 * 60 * 1000).toISOString();
+}
+
+function daysAgo(days: number) {
+  return new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+}
+
+export const seedIncidents: Incident[] = [
+  {
+    activity: [
+      {
+        actor: 'Maya Patel',
+        at: hoursAgo(3),
+        id: 'api-104-a',
+        label: 'Backend review',
+        note: 'Confirmed the retry path is hitting the partner gateway with a token that already expired.',
+      },
+      {
+        actor: 'Chris Nolan',
+        at: hoursAgo(8),
+        id: 'api-104-b',
+        label: 'Mobile triage',
+        note: 'Added request logs and confirmed the app payload is unchanged between the first attempt and retry.',
+      },
+    ],
+    createdAt: daysAgo(2),
+    id: 'API-104',
+    impact: 'Customers can usually complete a payment on the first attempt but retries fail and support has started to see duplicate complaints.',
+    owner: 'Maya Patel',
+    releaseTag: 'R-2026.04',
+    severity: 'critical',
+    source: 'third-party',
+    status: 'investigating',
+    summary: 'Checkout retries are failing after a stale token comes back from the partner gateway.',
+    team: 'backend',
+    title: 'Payment service returning 500 on retry',
+    updatedAt: hoursAgo(3),
+  },
+  {
+    activity: [
+      {
+        actor: 'Jordan Reed',
+        at: hoursAgo(7),
+        id: 'mob-221-a',
+        label: 'Initial report',
+        note: 'Issue is reproducible on iOS 18 simulator and one physical test device.',
+      },
+      {
+        actor: 'Priya Shah',
+        at: hoursAgo(10),
+        id: 'mob-221-b',
+        label: 'Design check',
+        note: 'Creative team confirmed the redirect copy is correct and does not appear to be a UX issue.',
+      },
+    ],
+    createdAt: daysAgo(1),
+    id: 'MOB-221',
+    impact: 'This blocks sign-in for a small slice of test users and makes the release candidate look unstable during smoke tests.',
+    owner: 'Jordan Reed',
+    releaseTag: 'R-2026.04',
+    severity: 'high',
+    source: 'internal',
+    status: 'open',
+    summary: 'A subset of iOS users get sent back to the shell screen after the auth redirect instead of landing in the app.',
+    team: 'mobile',
+    title: 'SSO login hangs after redirect',
+    updatedAt: hoursAgo(7),
+  },
+  {
+    activity: [
+      {
+        actor: 'Devon Brooks',
+        at: hoursAgo(27),
+        id: 'inf-087-a',
+        label: 'Infra update',
+        note: 'Purge request is queued with the CDN vendor but not confirmed yet.',
+      },
+      {
+        actor: 'Alicia Ford',
+        at: daysAgo(2),
+        id: 'inf-087-b',
+        label: 'Release desk',
+        note: 'Marked as blocked until the cache purge is visible in staging and prod.',
+      },
+    ],
+    createdAt: daysAgo(3),
+    id: 'INF-087',
+    impact: 'Users can see a mixed experience during rollout and QA cannot reliably verify the candidate build from different networks.',
+    owner: 'Devon Brooks',
+    releaseTag: 'R-2026.04',
+    severity: 'high',
+    source: 'internal',
+    status: 'blocked',
+    summary: 'The latest build is live in storage but edge nodes are still serving stale files in two regions.',
+    team: 'infra',
+    title: 'CDN is serving the previous web bundle',
+    updatedAt: hoursAgo(27),
+  },
+  {
+    activity: [
+      {
+        actor: 'Leo Grant',
+        at: hoursAgo(12),
+        id: 'mid-044-a',
+        label: 'Contract review',
+        note: 'Patch endpoint is coercing empty strings to null and wiping optional address fields.',
+      },
+    ],
+    createdAt: daysAgo(4),
+    id: 'MID-044',
+    impact: 'The bug is not release blocking but it creates noisy support tickets and makes profile edits feel unreliable.',
+    owner: 'Leo Grant',
+    releaseTag: 'R-2026.04',
+    severity: 'medium',
+    source: 'internal',
+    status: 'investigating',
+    summary: 'The mid-tier contract is trimming line two from profile updates when the mobile form sends blank values.',
+    team: 'mid-tier',
+    title: 'User profile patch strips secondary address line',
+    updatedAt: hoursAgo(12),
+  },
+  {
+    activity: [
+      {
+        actor: 'Nina Flores',
+        at: hoursAgo(5),
+        id: 'crt-019-a',
+        label: 'Content audit',
+        note: 'Copy is fixed in the CMS but the publish window is still pending approval.',
+      },
+    ],
+    createdAt: daysAgo(1),
+    id: 'CRT-019',
+    impact: 'This is visible but low risk and only affects the first card in the hero carousel for one localized market.',
+    owner: 'Nina Flores',
+    releaseTag: 'R-2026.04',
+    severity: 'low',
+    source: 'internal',
+    status: 'open',
+    summary: 'A content slot on the home screen still references the previous launch campaign in one locale.',
+    team: 'creative',
+    title: 'Promo banner copy falls back to old campaign',
+    updatedAt: hoursAgo(5),
+  },
+  {
+    activity: [
+      {
+        actor: 'Aaron Bell',
+        at: hoursAgo(2),
+        id: 'data-312-a',
+        label: 'Resolved',
+        note: 'Partner fixed the incremental payload and the contract test is passing again.',
+      },
+      {
+        actor: 'Sam Cho',
+        at: daysAgo(1),
+        id: 'data-312-b',
+        label: 'Validation',
+        note: 'QA confirmed tier labels match expected values after the latest sync.',
+      },
+    ],
+    createdAt: daysAgo(5),
+    id: 'DATA-312',
+    impact: 'Nothing crashes but support cannot validate account state after a loyalty refresh and QA loses confidence quickly.',
+    owner: 'Aaron Bell',
+    releaseTag: 'R-2026.04',
+    severity: 'medium',
+    source: 'third-party',
+    status: 'resolved',
+    summary: 'Loyalty tier data comes through for full syncs but disappears on incremental updates from the partner feed.',
+    team: 'backend',
+    title: 'Partner feed is dropping optional loyalty fields',
+    updatedAt: hoursAgo(2),
+  },
+];
